@@ -46,7 +46,7 @@ def extract_link(text: str | None):
 def open_button(url: str):
     return InlineKeyboardMarkup(
         inline_keyboard=[
-            [InlineKeyboardButton(text="🔗 Открыть", url=url)]
+            [InlineKeyboardButton(text="Открыть", url=url)]
         ]
     )
 
@@ -58,7 +58,7 @@ async def start(message: Message):
 
     await message.answer(
         "Пришли ссылку, фото с ссылкой или напиши:\n"
-        "`10 https://example.com`\n"
+        "`10 @test123456095645`\n"
         "— опубликую через 10 минут",
         parse_mode="Markdown"
     )
@@ -73,7 +73,7 @@ async def handle_message(message: Message):
     link = extract_link(text)
 
     if not link:
-        await message.answer("❌ Ссылка не найдена")
+        await message.answer(" Твою ссылку не нашел")
         return
 
     if link in published_links:
@@ -111,7 +111,7 @@ async def handle_message(message: Message):
         await publish()
     else:
         await publish()
-        await message.answer("✅ Опубликовано")
+        await message.answer("✅ готово")
 
 
 async def main():
